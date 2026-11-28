@@ -70,7 +70,23 @@
     "expected": {
       "on_track": false,
       "issue": "too_slow",
-      "why": "Tempo runs are meant to be hard but sustainable, the current pace of 7:05/km is slower than the target of 6:30/km. Tempo runs are done in order to improve anaerobic respiration and lactate threshold. The runner should aim to increase their speed pace by 10-15 seconds per km each week until they reach the target pace."
+      "why": "Tempo runs are meant to be hard but sustainable, the current pace of 7:05/km is slower than the target of 6:30/km. This is a big problem as their plan is to run a 10k in 6:30/km pace in week 6. Good advice: either delay the 10k and focus on improving tempo pace first (e.g. with interval training), or keep the race date but change the pace goal to a more realistic one of 7:00/km."
+    }
+  },
+  {
+    "id": "s05_missed_two_runs",
+    "plan": "beginner_10k.json",
+    "current_week": 3,
+    "today": "Fri",
+    "recent_runs": [
+      {"week": 2, "day": "Tue", "distance_km": 3.5, "duration": "25:40"},
+      {"week": 2, "day": "Thu", "distance_km": 3.6, "duration": "26:05"},
+      {"week": 3, "day": "Tue", "distance_km": 4.0, "duration": "28:50"}
+    ],
+    "expected": {
+      "on_track": false,
+      "issue": "missed_runs",
+      "why": "The runner has missed two runs in the last two weeks, the long run on week 2's Sunday and the tempo run on week 3's Thursday. Missing runs will be a problem as the plan is designed to gradually increase the difficulty. Good advice: don't try to make up for the missed runs, adjust the plan to be gentler. Their last long run was 4km, and their next one is gonna be 6km which would mean a 50% incrase, which is too much. Instead they should do a 5km run this week and then rejoin the plan."
     }
   }
 ]
