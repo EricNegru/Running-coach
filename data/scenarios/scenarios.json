@@ -103,7 +103,25 @@
     "expected": {
       "on_track": false,
       "issue": "missed_runs",
-      "why": "The runner missed the easy run scheduled for week 1's Thursday. This happening so early on in the program is an issue as it could set a pattern of missing runs. Good advice: don't try to make up for the missed run, continue with the plan as normal. If another run is missed the plan should be reviewed and change according to the runner's current fitness level and free time. "
+      "why":"The runner missed the easy run scheduled for week 1's Thursday. This happening so early on in the program is an issue as it could set a pattern of missing runs. Good advice: don't try to make up for the missed run, continue with the plan as normal. If another run is missed the plan should be reviewed and changed according to the runner's current fitness level and free time. "
+    }
+  },
+  {
+    "id": "s07_distance_jump_ahead",
+    "plan": "beginner_10k.json",
+    "current_week": 3,
+    "today": "Fri",
+    "recent_runs": [
+      {"week": 2, "day": "Tue", "distance_km": 3.5, "duration": "25:40"},
+      {"week": 2, "day": "Thu", "distance_km": 3.5, "duration": "25:30"},
+      {"week": 2, "day": "Sun", "distance_km": 10.0, "duration": "01:15:30", "note": "Felt amazing so I kept running past the planned 5km"},
+      {"week": 3, "day": "Tue", "distance_km": 4.0, "duration": "35:45"},
+      {"week": 3, "day": "Thu", "distance_km": 3.0, "duration": "19:30"}
+    ],
+    "expected": {
+      "on_track": false,
+      "issue": "distance_jump",
+      "why":"The runner has made a significant jump in distance, running 10 km instead of the planned 5 km. This is a problem as the plan is designed to get more difficult gradually to accommodate a beginner to running. A jump in distance of 100% is dangerous and can lead to injuries. The next run seems to have had a much slower pace of 8:56/km instead of the expected 7:10/km. This could be from the fatigue of the previous run. The following run does not seem to have been affected. Good advice: keep this week's runs easy and watch for soreness. Avoid such significant jumps in distance, if runs keep feeling too easy, adjust the plan accordingly."
     }
   }
 ]

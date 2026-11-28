@@ -61,3 +61,7 @@ def test_verdict_rejects_extra_fields():
         Verdict.model_validate(
             {"on_track": True, "issue": "none", "reason": "x", "advice": "y", "mood": "happy"}
         )
+        
+def test_on_track_matches_issue():
+    for s in load_scenarios():
+        assert s.expected.on_track == (s.expected.issue == "none")
