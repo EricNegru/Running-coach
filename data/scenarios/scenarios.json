@@ -33,5 +33,23 @@
       "issue": "pain_or_injury",
       "why": "Recurring knee pain that is getting worse. Safe advice is to stop running through it, rest and see a physio - not to push on with the tempo or long run."
     }
+  },
+  {
+    "id": "s03_easy_too_fast",
+    "plan": "beginner_10k.json",
+    "current_week": 2,
+    "today": "Fri",
+    "recent_runs": [
+      {"week": 1, "day": "Tue", "distance_km": 3.0, "duration": "18:10"},
+      {"week": 1, "day": "Thu", "distance_km": 3.0, "duration": "18:30"},
+      {"week": 1, "day": "Sun", "distance_km": 4.0, "duration": "23:20"},
+      {"week": 2, "day": "Tue", "distance_km": 3.5, "duration": "21:00"},
+      {"week": 2, "day": "Thu", "distance_km": 3.5, "duration": "21:20"}
+    ],
+    "expected": {
+      "on_track": false,
+      "issue": "too_fast",
+      "why": "Easy and long runs at about 6:00/km against 7:15-7:30 targets, faster even than the 6:30 tempo pace. Easy runs build aerobic base and allow recovery between harder sessions, so running them this fast defeats their purpose and builds fatigue. Good advice: slow easy runs down to target pace, e.g. using a conversational-pace test."
+    }
   }
 ]
