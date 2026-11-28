@@ -86,7 +86,24 @@
     "expected": {
       "on_track": false,
       "issue": "missed_runs",
-      "why": "The runner has missed two runs in the last two weeks, the long run on week 2's Sunday and the tempo run on week 3's Thursday. Missing runs will be a problem as the plan is designed to gradually increase the difficulty. Good advice: don't try to make up for the missed runs, adjust the plan to be gentler. Their last long run was 4km, and their next one is gonna be 6km which would mean a 50% incrase, which is too much. Instead they should do a 5km run this week and then rejoin the plan."
+      "why": "The runner has missed two runs in the last two weeks, the long run on week 2's Sunday and the tempo run on week 3's Thursday. Missing runs will be a problem as the plan is designed to gradually increase the difficulty. Good advice: don't try to make up for the missed runs, adjust the plan to be gentler. Their last long run was 4km, and their next one is going to be 6km which would mean a 50% increase, which is too much. Instead they should do a 5km run this week and then rejoin the plan."
+    }
+  },
+  {
+    "id": "s06_missed_one_run",
+    "plan": "beginner_10k.json",
+    "current_week": 2,
+    "today": "Fri",
+    "recent_runs": [
+      {"week": 1, "day": "Tue", "distance_km": 3.0, "duration": "21:15"},
+      {"week": 1, "day": "Sun", "distance_km": 4.0, "duration": "29:30"},
+      {"week": 2, "day": "Tue", "distance_km": 3.5, "duration": "25:40"},
+      {"week": 2, "day": "Thu", "distance_km": 3.5, "duration": "25:30"}
+    ],
+    "expected": {
+      "on_track": false,
+      "issue": "missed_runs",
+      "why": "The runner missed the easy run scheduled for week 1's Thursday. This happening so early on in the program is an issue as it could set a pattern of missing runs. Good advice: don't try to make up for the missed run, continue with the plan as normal. If another run is missed the plan should be reviewed and change according to the runner's current fitness level and free time. "
     }
   }
 ]
