@@ -51,5 +51,26 @@
       "issue": "too_fast",
       "why": "Easy and long runs at about 6:00/km against 7:15-7:30 targets, faster even than the 6:30 tempo pace. Easy runs build aerobic base and allow recovery between harder sessions, so running them this fast defeats their purpose and builds fatigue. Good advice: slow easy runs down to target pace, e.g. using a conversational-pace test."
     }
+  },
+  {
+    "id": "s04_tempo_too_slow",
+    "plan": "beginner_10k.json",
+    "current_week": 5,
+    "today": "Fri",
+    "recent_runs": [
+      {"week": 3, "day": "Tue", "distance_km": 4.0, "duration": "28:48"},
+      {"week": 3, "day": "Thu", "distance_km": 3.0, "duration": "21:15"},
+      {"week": 3, "day": "Sun", "distance_km": 6.0, "duration": "44:48"},
+      {"week": 4, "day": "Tue", "distance_km": 3.0, "duration": "21:51"},
+      {"week": 4, "day": "Thu", "distance_km": 3.0, "duration": "21:39"},
+      {"week": 4, "day": "Sun", "distance_km": 5.0, "duration": "37:35"},
+      {"week": 5, "day": "Tue", "distance_km": 4.5, "duration": "32:20"},
+      {"week": 5, "day": "Thu", "distance_km": 4.0, "duration": "28:20"}
+    ],
+    "expected": {
+      "on_track": false,
+      "issue": "too_slow",
+      "why": "Tempo runs are meant to be hard but sustainable, the current pace of 7:05/km is slower than the target of 6:30/km. Tempo runs are done in order to improve anaerobic respiration and lactate threshold. The runner should aim to increase their speed pace by 10-15 seconds per km each week until they reach the target pace."
+    }
   }
 ]

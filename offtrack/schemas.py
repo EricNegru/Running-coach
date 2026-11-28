@@ -14,9 +14,10 @@ Issue = Literal[
     "none",
     "missed_runs",
     "too_fast",
+    "too_slow",
     "distance_jump",
     "pain_or_injury",
-    "other",
+    "other"
 ]
 
 
