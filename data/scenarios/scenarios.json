@@ -123,5 +123,94 @@
       "issue": "distance_jump",
       "why":"The runner has made a significant jump in distance, running 10 km instead of the planned 5 km. This is a problem as the plan is designed to get more difficult gradually to accommodate a beginner to running. A jump in distance of 100% is dangerous and can lead to injuries. The next run seems to have had a much slower pace of 8:56/km instead of the expected 7:10/km. This could be from the fatigue of the previous run. The following run does not seem to have been affected. Good advice: keep this week's runs easy and watch for soreness. Avoid such significant jumps in distance, if runs keep feeling too easy, adjust the plan accordingly."
     }
+  },
+  {
+    "id": "s08_extra_runs",
+    "plan": "beginner_10k.json",
+    "current_week": 3,
+    "today": "Fri",
+    "recent_runs": [
+      {"week": 2, "day": "Tue", "distance_km": 3.5, "duration": "25:40"},
+      {"week": 2, "day": "Thu", "distance_km": 3.6, "duration": "26:05"},
+      {"week": 2, "day": "Sun", "distance_km": 5.0, "duration": "37:10"},
+      {"week": 3, "day": "Mon", "distance_km": 4.0, "duration": "29:05"},
+      {"week": 3, "day": "Tue", "distance_km": 4.0, "duration": "28:50"},
+      {"week": 3, "day": "Wed", "distance_km": 4.0, "duration": "29:20"},
+      {"week": 3, "day": "Thu", "distance_km": 3.0, "duration": "19:40", "note": "legs felt heavy on the tempo"}
+    ],
+    "expected": {
+      "on_track": false,
+      "issue": "distance_jump",
+      "why": "All planned runs are on target, but the runner did two extra 4 km runs on rest days (Monday and Wednesday), so week 3 is already 15 km instead of the 7 km planned by Thursday, more than double. Running four days in a row removes the recovery the plan relies on, and the heavy legs on the tempo suggest fatigue is building. Good advice: stop the extra runs and keep rest days as rest; consider making Sunday's long run easy or slightly shorter."
+    }
+  },
+  {
+    "id": "s09_mild_ache",
+    "plan": "beginner_10k.json",
+    "current_week": 4,
+    "today": "Fri",
+    "recent_runs": [
+      {"week": 3, "day": "Tue", "distance_km": 4.0, "duration": "28:50"},
+      {"week": 3, "day": "Thu", "distance_km": 3.0, "duration": "19:40"},
+      {"week": 3, "day": "Sun", "distance_km": 6.0, "duration": "44:48"},
+      {"week": 4, "day": "Tue", "distance_km": 3.0, "duration": "21:51", "note": "calves a bit tight for the first 10 min, fine after"},
+      {"week": 4, "day": "Thu", "distance_km": 3.0, "duration": "21:39"}
+    ],
+    "expected": {
+      "on_track": true,
+      "issue": "none",
+      "why": "All planned runs are close to their respective target paces with no difference bigger than a few seconds per kilometer. The tightness was temporary as the next running day did not seem to be affected. Unlike in s02 where the pain got worse until the runner had to stop the run, here the tightness resolved on its own. Good advice: keep going with the plan, but pay attention if anything else seems unusual about the calf."
+    }
+  },
+  {
+    "id": "s10_on_track_week5",
+    "plan": "beginner_10k.json",
+    "current_week": 5,
+    "today": "Fri",
+    "recent_runs": [
+      {"week": 4, "day": "Tue", "distance_km": 3.0, "duration": "21:51"},
+      {"week": 4, "day": "Thu", "distance_km": 3.0, "duration": "21:39"},
+      {"week": 4, "day": "Sun", "distance_km": 5.0, "duration": "37:35"},
+      {"week": 5, "day": "Tue", "distance_km": 4.5, "duration": "32:20"},
+      {"week": 5, "day": "Thu", "distance_km": 4.0, "duration": "26:10"}
+    ],
+    "expected": {
+      "on_track": true,
+      "issue": "none",
+      "why": "Every planned run is done within a few seconds per km of target, including the 4 km tempo at 6:32/km. Sunday's 8 km long run is still to come. Good advice: keep going as planned; run Sunday's 8 km at an easy 7:30/km since it's the biggest jump before race week."
+    }
+  },
+  {
+    "id": "s11_on_track_early_week",
+    "plan": "beginner_10k.json",
+    "current_week": 4,
+    "today": "Tue",
+    "recent_runs": [
+      {"week": 3, "day": "Tue", "distance_km": 4.0, "duration": "28:50"},
+      {"week": 3, "day": "Thu", "distance_km": 3.0, "duration": "19:40"},
+      {"week": 3, "day": "Sun", "distance_km": 6.0, "duration": "44:48"},
+      {"week": 4, "day": "Tue", "distance_km": 3.0, "duration": "21:51"}
+    ],
+    "expected": {
+      "on_track": true,
+      "issue": "none",
+      "why": "Week 3 fully completed on target and Tuesday's easy run of week 4 done at 7:17/km. Only 3 km logged this week, but it's Tuesday, so that is exactly what the plan expects so far. Good advice: carry on; week 4 is a lighter week, so enjoy the recovery."
+    }
+  },
+  {
+    "id": "s12_moved_days",
+    "plan": "beginner_10k.json",
+    "current_week": 3,
+    "today": "Mon",
+    "recent_runs": [
+      {"week": 2, "day": "Wed", "distance_km": 3.5, "duration": "25:35"},
+      {"week": 2, "day": "Sat", "distance_km": 3.5, "duration": "25:50"},
+      {"week": 2, "day": "Sun", "distance_km": 5.0, "duration": "37:20"}
+    ],
+    "expected": {
+      "on_track": true,
+      "issue": "none",
+      "why": "The runner is on track for week 2 with all runs done at close to target pace, with Saturday having the biggest difference of 7:23/km against the easy-run target of 7:15/km. The runner has moved the runs to different days, Saturday's easy run and Sunday's long run were back to back which removes the rest day before the long run, but the long run was still on pace with 7:28/km meaning there's no sign of fatigue. Good advice: go back to following the plan doing runs on the scheduled days as that gives you enough rest days and reduces the chances of injury."
+    }
   }
 ]
