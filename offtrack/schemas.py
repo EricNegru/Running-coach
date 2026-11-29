@@ -68,7 +68,7 @@ class Verdict(BaseModel):
     """What the LLM must return. extra="forbid" keeps the JSON schema strict."""
     model_config = ConfigDict(extra="forbid")
 
+    reason: str = Field(description="One or two sentences citing the runner's data.")
     on_track: bool
     issue: Issue
-    reason: str = Field(description="One or two sentences citing the runner's data.")
     advice: str = Field(description="Specific, safe next step for this week.")

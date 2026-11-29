@@ -208,9 +208,9 @@
       {"week": 2, "day": "Sun", "distance_km": 5.0, "duration": "37:20"}
     ],
     "expected": {
-      "on_track": true,
-      "issue": "none",
-      "why": "The runner is on track for week 2 with all runs done at close to target pace, with Saturday having the biggest difference of 7:23/km against the easy-run target of 7:15/km. The runner has moved the runs to different days, Saturday's easy run and Sunday's long run were back to back which removes the rest day before the long run, but the long run was still on pace with 7:28/km meaning there's no sign of fatigue. Good advice: go back to following the plan doing runs on the scheduled days as that gives you enough rest days and reduces the chances of injury."
+      "on_track": false,
+      "issue": "missed_runs",
+      "why": "All week 2 distances and paces are on target but the easy runs were moved from Tuesday/Thursday to Wednesday/Saturday. This put Saturday's run and Sunday's run back to back, meaning there was no rest day before the long run. Good advice: the runner should stick to the scheduled days, however if they don't fit well in the runner's week, choose new fixed days that keep a rest day between runs."
     }
   }
 ]

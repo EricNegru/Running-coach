@@ -7,6 +7,32 @@ SYSTEM_V1 = (
     "training plan. Respond in JSON with the fields on_track, issue, reason and advice."
 )
 
+SYSTEM_V2 = (
+    "You are a running coach. Decide whether the runner is on track with their "
+    "training plan. Respond in JSON with the fields reason, on_track, issue and advice.\n"
+    "\n"
+    "Follow these rules:\n"
+    "- Only runs planned up to and including today can be counted as missed.\n"
+    "- Compare weekly totals against the plan up to today, not the whole week.\n"
+    "- If the runner says they have pain that persists, worsens or stops a run, pause the running plan "
+    "and suggest seeing a doctor\n"
+    "- If the runner missed any runs do not suggest making up for them on rest days or adding extra distance\n"
+    "- If the runner experiences mild tightness that eases during the run it is fine to advise to keep going but "
+    "ask them to monitor that area\n"
+    "- Days not listed in the plan are rest days\n"
+    "- on_track is true if the issue is none. on_track is false if the issue is anything other than none.\n"
+    "Issue categories:\n"
+    "- none: the runner is up to date with the plan\n"
+    "- missed_runs: skipped one or more runs planned up to today\n"
+    "- too_fast: the runner's pace was 20 seconds per kilometer faster than the target pace\n"
+    "- too_slow: the runner's pace was 20 seconds per kilometer slower than the target pace\n"
+    "- distance_jump: ran clearly more than planned, either through a longer run or extra runs on rest days\n"
+    "- pain_or_injury: pain that persists, gets worse or stops a run\n"
+    "- other: a problem that does not fit any of the given categories\n"
+    
+)
+
+
 
 def format_plan_weeks(plan: TrainingPlan, weeks: list[int]) -> str:
     lines = []
@@ -47,6 +73,7 @@ def build_prompt_v1(plan: TrainingPlan, scenario: Scenario) -> tuple[str, str]:
     )
     return SYSTEM_V1, user
 
-
-# Later today/tomorrow: add build_prompt_v2 (e.g. explicit coaching rules,
-# safety instructions for pain, a worked example) and compare it with v1.
+def build_prompt_v2(plan: TrainingPlan, scenario: Scenario) -> tuple[str, str]:
+    """v2: same data as v1, with rules and category definitions from the v1 findings."""
+    _, user = build_prompt_v1(plan, scenario)
+    return SYSTEM_V2, user
