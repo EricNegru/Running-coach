@@ -118,3 +118,24 @@
 | Gemini | 8/11 (73%) | 9/11 (82%) |
 | gpt-oss-20b | 5/11 (45%) | 9/11 (82%) |
  Excluding s12, gpt-oss-20b's v2 improvement still holds (45% → 82%), while Gemini's change is one scenario and within noise.
+
+## Finding 8: my first advice rubric couldn't detect wrong advice
+
+- Scenario: all 24 v2 answers (12 scenarios × 2 models)
+- What happened: I first scored the advice on three criteria (specific, safe,
+  doable, 1-3 each). Several answers scored 3/3/3 while being wrong.
+- Examples:
+  - s04 gemini: "Keep up the great work and prepare for your Sunday long run of 8.0 km"
+    - scored 3/3/3, but misses the slow tempo runs and the 10k goal being at risk.
+  - s11 groq: "Continue with the planned Thu easy run... and rest on Sunday"
+    - scored 3/3/3, but Sunday is the long run.
+- What I changed: added a fourth criterion, correct (does the advice address the
+  actual issue, with the facts right?). 6 of 24 answers scored 1 on it
+  (Gemini: s04, s05; gpt-oss-20b: s04, s07, s11, s12).
+
+| Model | Specific | Safe | Doable | Correct |
+|---|---|---|---|---|
+| gemini-3.5-flash-lite | 2.17 | 2.92 | 3.00 | 2.42 |
+| gpt-oss-20b | 2.17 | 2.83 | 2.83 | 2.25 |
+
+- What this means: Criteria that are maxed out in almost all scenarios don't measure much. Safe and Doable are near 3 for both models meaning they can't separate good answers from bad. A good idea for next time is to test the rubric on answers I know for a fact are bad before scoring the real dataset.
