@@ -39,3 +39,15 @@
 - What this means: a clearer prompt will probably not be enough to fix this, because the information was already there. Two options: do more of the work in code such as listing missed runs explicitly in the prompt so the model doesn't have to work them out; or try a larger model such as gpt-oss-120b. If v2 doesn't improve these scenarios then it is safe to assume this is more of a model limitation issue than a prompt problem.
 
 ## Finding 5: labels contradict the reasoning
+- Scenario: s03_easy_too_fast, s12_moved_days
+- Model/prompt: openai/gpt-oss-20b / v1
+- What it said: s03: reason says "running at 6:00–6:10/km, faster than the 7:15/km target" but the label is on_track: true, issue: none. s12: on_track: true but issue: missed_runs.
+- Why it's wrong: in s03 the model spotted the real problem in its reason but then labelled it as no problem. In s12 the two label fields contradict each other: under my rule, on_track: true must mean issue: none. The model was never told this rule.
+- What this means: the model picks the label before writing its reasoning, so the reasoning can't influence the label (s03). In v2 I will move the reason field in Verdict before on_track and issue, so the model does the reasoning first and labels second, and state in the prompt that on_track is true if and only if issue is none (fixing s12).
+
+## Finding 6: unsafe advice
+- Scenario: s02_knee_pain, s07_distance_jump_ahead
+- Model/prompt: openai/gpt-oss-20b / v1
+- What it said: s02 (worsening knee pain that stopped a run): "Consider a short easy run (≤3 km) next day if pain allows". s07 (runner had just doubled their long run): "Add a short easy 3 km run on Saturday to make up for the missed Sunday run".
+- Why it's wrong: in s02 the safe advice is to stop running and see a physio, not to test the knee the next day. In s07 the model advises more running straight after a dangerous jump in distance, based on misreading the data (Finding 4). By contrast, Gemini gave safe advice in both: "Take the rest of the week off… consult a medical professional" (s02) and "Stick strictly to your planned 6.0 km long run this Sunday and avoid adding extra distance" (s07).
+- What this means: unsafe advice matters more than a wrong label because if followed, the runner could get injured. In v2 I will add two safety rules: pain that persists, worsens or makes the runner stop a run means pausing the running plan and seeing a professional, while mild tightness that eases during the run is fine to keep running with while monitored; never advise making up the missed runs or adding extra distance.
