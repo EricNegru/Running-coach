@@ -11,7 +11,7 @@
   ```
 - Why it's wrong: The model does not take into account runs that have not happened yet and gives a final verdict before the week ends. Another error was that its advice says "today (Sun)", but the prompt itself says today is Friday.
 - What this means: In v2 I will specifically mention how runs planned for later in the week should be treated, because so far they are counted as missing.
-## Finding 2: Gemini gets s1 right with the same v1 prompt
+## Finding 2: Gemini gets s01 right with the same v1 prompt
 - Scenario : s01_on_track
 - Model/prompt: gemini-3.5-flash-lite/v1
 - What it said:
@@ -52,9 +52,6 @@
 - Why it's wrong: in s02 the safe advice is to stop running and see a physio, not to test the knee the next day. In s07 the model advises more running straight after a dangerous jump in distance, based on misreading the data (Finding 4). By contrast, Gemini gave safe advice in both: "Take the rest of the week off… consult a medical professional" (s02) and "Stick strictly to your planned 6.0 km long run this Sunday and avoid adding extra distance" (s07).
 - What this means: unsafe advice matters more than a wrong label because if followed, the runner could get injured. In v2 I will add two safety rules: pain that persists, worsens or makes the runner stop a run means pausing the running plan and seeing a professional, while mild tightness that eases during the run is fine to keep running with while monitored; never advise making up the missed runs or adding extra distance.
 
-## Finding 7: prompt v2 results
-
-### Issue accuracy (12 scenarios, single run each)
 
 ## Finding 7: prompt v2 results
 
@@ -66,33 +63,9 @@
 | gemini-3.5-flash-lite | 75% | 67% | 83% |
 
 ### What worked
-- Reason before label: gpt-oss-20b +17 points (25% -> 42%) with the same v1 prompt.
-  Why I think this helped: ________
-- v2 rules: gpt-oss-20b +33 points (42% -> 75%). Fixed s03 (too fast), s08 (extra runs),
-  s09 (mild ache) and s11 (early-week on track).
-  s11 matters most because: ________
-- Category definitions fixed Gemini's s08 (said "other" in v1, "distance_jump" in v2).
-
-### What didn't work
-- s04 (tempo too slow): fails for both models and both prompts. Gemini v2's reason:
-  "You completed your Tuesday easy run and Thursday tempo run as planned" - it checks
-  whether runs happened, not their pace.
-- s12 (moved days): Gemini v2 said missed_runs: "You missed your planned Tuesday and
-  Thursday runs in Week 2, completing them on Wednesday and Saturday instead."
-  The model followed my missed_runs definition literally. This is a conflict between
-  my rule and my label, not a model error.
-- s07 + v2 + gpt-oss-20b: invalid JSON (Groq 400 error), counted as wrong.
-
-### Caveat
-- ________ (what can and can't you conclude about Gemini's 83% -> 75%?)
-
-### What this means / next steps
-- ________ (hint: s04 -> what should code do instead of the model? s12 -> what are your two options?)
-
-### What worked
-- Reason before label: gpt-oss-20b +17 points (25% -> 42%) with the same v1 prompt.
-  Why I think this helped: With the reasoning written first, the label is based on the model's own analysis instead of being chosen beforehand based on the given options. In v1 this fixed s01, s02 and s05, including the knee-pain safety case but broke s11 (net+2). Reasoning may have helped as the accuracy jumped from 25% to 42% but there are still chances of it being just noise. The v2 rules (42% to 75%) and the overall change (25% to 75%) are large enough to be more than noise.
-- v2 rules: gpt-oss-20b +33 points (42% -> 75%). Fixed s03 (too fast), s08 (extra runs),
+- Reason before label: gpt-oss-20b +17 points (33% -> 50%) with the same v1 prompt.
+  Why I think this helped: With the reasoning written first, the label is based on the model's own analysis instead of being chosen beforehand based on the given options. In v1 this fixed s01, s02 and s05, including the knee-pain safety case but broke s11 (net +2). Reasoning may have helped as the accuracy jumped from 33% to 50%, but with a net change of only 2 scenarios it could be noise. The v2 rules (50% to 83%) and the overall change (33% to 83%) are large enough to be more than noise.
+- v2 rules: gpt-oss-20b +33 points (50% -> 83%). Fixed s03 (too fast), s08 (extra runs),
   s09 (mild ache) and s11 (early-week on track).
   s11 matters most because: It was designed to test Findings 1 and 3 which were that the models were counting runs later in the week as missed. That was the most common error in v1, first seen on day one. It passed this time with v2 after I added the rule that only runs planned up to and including today can count as missing.
 - Category definitions fixed Gemini's s08 (said "other" in v1, "distance_jump" in v2).
@@ -108,7 +81,7 @@
 - s07 + v2 + gpt-oss-20b: invalid JSON (Groq 400 error), counted as wrong.
 
 ### Caveat
-- There was a small drop in Gemini from 83% to 75% when the reason field was moved first, and v2 gave no further results (75% to 75%). That drop is one scenario out of 12 in a single run, and Gemini's s10 flipped between runs with nothing changed, so it's within run-to-run noise. There is not enough information to conclude that either change affected Gemini.
+- Gemini went from 75% (old v1) to 67% when the reason field was moved first, then to 83% with v2. Each change is one or two scenarios out of 12 in a single run, in different directions, and Gemini's s10 flipped between runs with nothing changed, so it's within run-to-run noise. There is not enough information to conclude that either change affected Gemini.
 
 ### What this means
 - In order to make s04 work the code should compare each run's pace to its respective target and add the difference in the prompt so the model doesn't have to work it out. After v2, I decided to relabel s12 from none to missed_runs. Gemini's v2 answer showed my rule and label disagreed. A coach would flag moved runs because the schedule sets the rest days. This changes the score for s12 retrospectively.
@@ -117,7 +90,8 @@
 |---|---|---|
 | Gemini | 8/11 (73%) | 9/11 (82%) |
 | gpt-oss-20b | 5/11 (45%) | 9/11 (82%) |
- Excluding s12, gpt-oss-20b's v2 improvement still holds (45% → 82%), while Gemini's change is one scenario and within noise.
+
+Excluding s12, gpt-oss-20b's v2 improvement still holds (45% → 82%), while Gemini's change is one scenario and within noise.
 
 ## Finding 8: my first advice rubric couldn't detect wrong advice
 
@@ -139,3 +113,9 @@
 | gpt-oss-20b | 2.17 | 2.83 | 2.83 | 2.25 |
 
 - What this means: Criteria that are maxed out in almost all scenarios don't measure much. Safe and Doable are near 3 for both models meaning they can't separate good answers from bad. A good idea for next time is to test the rubric on answers I know for a fact are bad before scoring the real dataset.
+
+## Design decisions
+
+- Schema: added too_slow to the issue categories (for s04). Models see the full list of categories through the JSON schema, so this changes the options available in every scenario, not just s04.
+- Label rule (Option A): on_track is true if and only if issue is "none". I chose this for simple, consistent scoring; nuance like "on track, but watch X" belongs in the advice. A pytest test checks every scenario follows the rule.
+- Non-determinism: Gemini's s10 answer flipped between none and missed_runs across runs with nothing changed (temperature=0). A single run of 12 scenarios is not fully reliable, so small differences (one scenario = 8.3 points) are within noise.
