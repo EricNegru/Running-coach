@@ -7,7 +7,7 @@ An LLM that reads a runner's training plan and recent runs, decides whether they
 ## The problem
 
 
-Deciding whether a runner is off track is harder than it sounds. Many things are easy to misread, for example: if it's Friday and a run is scheduled for Saturday, it hasn't been missed, it just hasn't happened yet. Mild tightness that eases during a run needs different advice from knee pain that stops a person from running. LLMs can give wrong answers while sounding confident which is a serious problem in a coaching product as telling a runner to push through pain can cause injury. This project measures how accurately two models detect when a runner is off track, and how specific, safe, correct and doable their advice is.
+Deciding whether a runner is off track is harder than it sounds. Many things are easy to misread, for example: if it's Friday and a run is scheduled for Sunday, it hasn't been missed, it just hasn't happened yet. Mild tightness that eases during a run needs different advice from knee pain that stops a person from running. LLMs can give wrong answers while sounding confident, which is a serious problem in a coaching product as telling a runner to push through pain can cause injury. This project measures how accurately two models detect when a runner is off track, and how specific, safe, correct and doable their advice is.
 
 ## Results
 
@@ -28,23 +28,25 @@ Deciding whether a runner is off track is harder than it sounds. Many things are
 | gemini-3.5-flash-lite | 2.17 | 2.92 | 3.00 | 2.42 |
 | gpt-oss-20b | 2.17 | 2.83 | 2.83 | 2.25 |
 
+Scores: 3 = good (uses the runner's data / safe / clear next step / addresses the real issue with correct facts), 2 = partly, 1 = poor
+
 "Correct" (does the advice address the real issue, with the facts right?) was added after the first three criteria failed to catch confident but wrong advice, e.g. *"Keep up the great work"* to a runner whose race goal was at risk.
 
 ## Key findings
 
-1. **Both models counted runs planned for later in the week as missed.** On a Friday, an unrun Sunday long run was treated as missed. This was the most common v1 error. A rule that only runs planned up to today can be missed fixed the scenario built to test it.
-2. **Reasoning before labelling helped the smaller model.** In v1, gpt-oss-20b sometimes identified the real problem in its reasoning and then labelled it as no problem, because the label was generated first. Putting `reason` first in the output schema, then adding rules, took it from 33% to 83%.
+1. **Both models counted runs planned for later in the week as missed.** On a Friday, an unrun Sunday long run was treated as missed. This was the most common v1 error. A rule that only runs planned up to today can be missed fixed the scenario built to test it, although gpt-oss-20b still made this error in two other scenarios (s04, s06).
+2. **Reasoning before labelling helped the smaller model, but didn't fully fix it.** In v1, gpt-oss-20b sometimes identified the real problem in its reasoning, then labelled it as no problem, because the label was generated first. Putting the reasoning first moved it from 33% to 50%, only two scenarios, so this alone could be noise, and two answers still contradicted their own reasoning (s03, s08). With the v2 rules and category definitions, that stopped happening, and accuracy reached 83%.
 3. **v1 gave unsafe advice.** For worsening knee pain that stopped a run, gpt-oss-20b suggested a short run the next day. v2 added explicit safety rules: stop and see a professional for pain that persists, worsens or stops a run, and never make up missed runs.
-4. **Advice can sound specific, safe and actionable while being wrong.** My first rubric missed this entirely. Adding a correctness criterion showed 6 of 24 answers getting the facts wrong (e.g. "rest on Sunday" when Sunday is the long run).
-5. **Some errors are better fixed in code than in the prompt.** Neither model ever noticed tempo runs that were 35 s/km too slow. They check whether runs happened, not how fast. Pace differences are simple arithmetic and should be computed in code, not left to the model.
+4. **Advice can sound specific, safe and doable while being wrong.** My first rubric missed this entirely. Adding a correctness criterion showed 6 of 24 answers getting the facts wrong (e.g. "rest on Sunday" when Sunday is the long run).
+5. **Some errors are better fixed in code than in the prompt.** Gemini never noticed tempo runs that were 35 s/km too slow. gpt-oss-20b noticed them in its reasoning but chose a different label, because it also counted a future run as missed. Pace differences are simple arithmetic and should be computed in code, not left to the model.
 
 Full analysis, with examples for every finding: [NOTES.md](NOTES.md).
 
 ## How it works
 
-1. **Scenarios** (`data/scenarios/scenarios.json`): 12 hand-written cases on a 6-week beginner 10k plan, each with recent runs and an expected answer: on track or not, the issue category, and a coach's reasoning. Covers missed runs, pace too fast or too slow, distance jumps, pain, borderline cases and on-track cases.
-2. **Prompt** (`offtrack/prompts.py`): the plan, completed runs and today's date. v2 adds rules and category definitions based on the v1 errors.
-3. **Models** (`offtrack/llm.py`): Gemini and gpt-oss-20b (via Groq). Both return structured JSON validated with Pydantic (`reason`, `on_track`, `issue`, `advice`).
+1. **Scenarios** `data/scenarios/scenarios.json`: 12 hand-written cases on a 6-week beginner 10k plan, each with recent runs and an expected answer: on track or not, the issue category, and a coach's reasoning. Covers missed runs, pace too fast or too slow, distance jumps, pain, borderline cases and on-track cases.
+2. **Prompt** `offtrack/prompts.py`: the plan, completed runs and today's date. v2 adds rules and category definitions based on the v1 errors.
+3. **Models** `offtrack/llm.py`: Gemini and gpt-oss-20b (via Groq). Both return structured JSON validated with Pydantic (`reason`, `on_track`, `issue`, `advice`).
 4. **Evaluation**: `evaluate.py` runs every scenario × prompt × model and saves the answers. `summarise.py` scores them against the current answer key. The advice is then scored by hand.
 5. **Tests and CI**: pytest checks the data helpers, the scenario file and label consistency, and runs on every push with GitHub Actions. No API calls are made in tests.
 
@@ -54,11 +56,11 @@ Full analysis, with examples for every finding: [NOTES.md](NOTES.md).
 - A single run per configuration. Repeated runs showed some answers change with nothing changed, so small differences are noise.
 - The answer key and the advice scores are my own judgement, from one rater.
 - One scenario (s12, runs moved to different days) was relabelled after seeing the v2 results, because the original label conflicted with my own rule. Excluding it, gpt-oss-20b still improves from 45% to 82%.
+- One v2 answer (s07, gpt-oss-20b) failed JSON validation and is counted as wrong, so the 83% is, if anything, slightly too low.
 
 ## What I'd do next
 
-
-- Compute the difference between each run's pace and its target in code, and give it to the model, because neither model noticed the slow tempo runs in s04.
+- Compute the difference between each run's pace and its target in code, and give it to the model, because Gemini never noticed the slow tempo runs in s04, and gpt-oss-20b noticed but was distracted by a future run.
 
 - Try a larger model such as gpt-oss-120b, to see whether gpt-oss-20b's misreading of the data in v1 was a size limitation.
 
